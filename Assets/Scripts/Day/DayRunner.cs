@@ -6,7 +6,9 @@ using UnityEngine.SceneManagement;
 /// and moves on to the next scene. It knows nothing about hotspots, the dog, or input.
 public class DayRunner : MonoBehaviour
 {
-    [SerializeField] private List<GameTask> tasks;   // the day, in order
+    [SerializeField] private List<GameTask> AllTasksInHouse;   // every task object in the scene.
+    [SerializeField] private LevelConfig levelWhenPlayedDirectly;
+    private List<GameTask> tasks = new(); // the tasks for this day, in order
 
     [Header("When the day ends")]
     [SerializeField] private GameProgress progress;
@@ -34,6 +36,14 @@ public class DayRunner : MonoBehaviour
     }
     void Start()
     {
+        LevelConfig level = levelWhenPlayedDirectly;
+        foreach (TaskId id in level.Tasks)
+        {
+            GameTask task = AllTasksInHouse.Find(t => t.Id == id);
+            if (task != null) tasks.Add(task);
+               
+            else Debug.LogWarning($"{level.DisplayName} needs {id} , but the house has no task for it yet.");
+        }
         Next();
     }
 

@@ -5,7 +5,9 @@ using UnityEngine;
 /// and announces Completed when it is done. The task decides HOW it plays; nobody else does.
 public abstract class GameTask : MonoBehaviour
 {
+    [SerializeField] private TaskId id;
     public event Action<GameTask> Completed;
+    public TaskId Id => id;
 
     /// Each concrete task overrides this with its own flow.
     public abstract void Begin();
