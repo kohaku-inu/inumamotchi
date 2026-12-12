@@ -12,6 +12,7 @@ public class DogController : MonoBehaviour
 {
     [SerializeField] private float speed = 3f;      // world units per second
     [SerializeField] private SpriteRenderer body;   // the dog's sprite, used for flipping
+    [SerializeField] private Animator animator;   // the Animator on Visual
 
     public DogState State { get; private set; } = DogState.Idle;
 
@@ -30,7 +31,11 @@ public class DogController : MonoBehaviour
         MoveTarget = target;
         moveRoutine = StartCoroutine(MoveRoutine(target, onArrived));
     }
-
+    void Update()
+{
+        // walking animation exactly while the dog is walking
+        if (animator != null) animator.SetBool("IsWalking", State == DogState.Walking);
+}
     private IEnumerator MoveRoutine(Vector2 target, Action onArrived)
     {
         State = DogState.Walking;
