@@ -6,6 +6,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "GameProgress", menuName = "Inumamotchi/Game Progress")]
 public class GameProgress : ScriptableObject
 {
+    [NonSerialized] private LevelConfig selectedLevel;
     [SerializeField] private int daysCompleted;
     [SerializeField] private int trust;
     [SerializeField] private DayOutcome lastDayOutcome;
@@ -15,6 +16,8 @@ public class GameProgress : ScriptableObject
     public int Trust => trust;
     public DayOutcome LastDayOutcome => lastDayOutcome;
     public event Action<int> TrustChanged;
+    public LevelConfig SelectedLevel => selectedLevel;
+    public void SelectLevel(LevelConfig level) => selectedLevel = level;
 
     public void AddTrust(int amount)
     {

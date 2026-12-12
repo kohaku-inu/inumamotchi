@@ -36,7 +36,7 @@ public class DayRunner : MonoBehaviour
     }
     void Start()
     {
-        LevelConfig level = levelWhenPlayedDirectly;
+        LevelConfig level = progress != null && progress.SelectedLevel != null? progress.SelectedLevel : levelWhenPlayedDirectly;
         foreach (TaskId id in level.Tasks)
         {
             GameTask task = AllTasksInHouse.Find(t => t.Id == id);
