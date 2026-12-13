@@ -360,6 +360,94 @@ PolygonCollider2D:
       - {x: 0.39272177, y: -0.7068404}
       - {x: 0.45875168, y: 1.4422483}
   m_UseDelaunayMesh: 1
+--- !u!1 &304363038
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 304363039}
+  - component: {fileID: 304363040}
+  m_Layer: 3
+  m_Name: Desk
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &304363039
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 304363038}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2005313854}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!60 &304363040
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 304363038}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 3.8844543, y: -2.247432}
+      - {x: 3.4996238, y: -2.085266}
+      - {x: 3.3901932, y: -1.7331406}
+      - {x: 3.2226481, y: -1.5366546}
+      - {x: 2.972481, y: -1.8286505}
+      - {x: 1.1344743, y: -2.7473638}
+      - {x: 1.246043, y: -3.541782}
+      - {x: 2.0021098, y: -3.9373126}
+      - {x: 3.8755941, y: -2.9750938}
+  m_UseDelaunayMesh: 1
 --- !u!1 &408691969
 GameObject:
   m_ObjectHideFlags: 0
@@ -370,6 +458,7 @@ GameObject:
   m_Component:
   - component: {fileID: 408691971}
   - component: {fileID: 408691972}
+  - component: {fileID: 408691973}
   m_Layer: 0
   m_Name: Floor
   m_TagString: Untagged
@@ -454,6 +543,25 @@ PolygonCollider2D:
       - {x: 0.2590968, y: -1.904916}
       - {x: 2.7165704, y: -0.71468407}
   m_UseDelaunayMesh: 1
+--- !u!114 &408691973
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 408691969}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eebf9c7c3663c734ea5a6a67dfe7618a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FloorGrid
+  floor: {fileID: 408691972}
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 8
+  cellSize: 0.25
+  clearance: 0.15
+  drawGrid: 1
 --- !u!1001 &487112125
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1122,6 +1230,7 @@ Transform:
   - {fileID: 408691971}
   - {fileID: 1093544291}
   - {fileID: 1661946985}
+  - {fileID: 2005313854}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &779777155
@@ -1158,6 +1267,7 @@ MonoBehaviour:
   speed: 3
   body: {fileID: 1004669852}
   animator: {fileID: 1004669854}
+  floorGrid: {fileID: 408691973}
 --- !u!4 &779777157
 Transform:
   m_ObjectHideFlags: 0
@@ -3364,6 +3474,39 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1143027650}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2005313853
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2005313854}
+  m_Layer: 0
+  m_Name: Obstacles
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2005313854
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2005313853}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2131483915}
+  - {fileID: 304363039}
+  m_Father: {fileID: 763725203}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2009710236
 GameObject:
   m_ObjectHideFlags: 0
@@ -3593,6 +3736,93 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &2131483914
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2131483915}
+  - component: {fileID: 2131483916}
+  m_Layer: 3
+  m_Name: Bed
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2131483915
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2131483914}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2005313854}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!60 &2131483916
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2131483914}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: -1.9879831, y: 3.5998995}
+      - {x: -3.5957754, y: 2.992629}
+      - {x: -3.4787982, y: 2.3174305}
+      - {x: -2.2132306, y: 1.4800726}
+      - {x: -2.0571709, y: 1.6051071}
+      - {x: -0.59674466, y: 2.201528}
+      - {x: -0.76151955, y: 2.5725617}
+      - {x: -2.0016766, y: 3.232896}
+  m_UseDelaunayMesh: 1
 --- !u!1001 &6869173406126095576
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3603,11 +3833,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 44536582340679550, guid: 694a39072d5c4b24f978961fb520e492, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.66
+      value: -2.61
       objectReference: {fileID: 0}
     - target: {fileID: 44536582340679550, guid: 694a39072d5c4b24f978961fb520e492, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3
+      value: -0.07
       objectReference: {fileID: 0}
     - target: {fileID: 44536582340679550, guid: 694a39072d5c4b24f978961fb520e492, type: 3}
       propertyPath: m_LocalPosition.z

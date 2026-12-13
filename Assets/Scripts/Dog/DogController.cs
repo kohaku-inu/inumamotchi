@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using System.Collections.Generic;
 
 public enum DogState { Idle, Walking, Acting }
 public enum DogAction { Jump, Nudge, Bark, Sit, Lie }
@@ -13,6 +14,7 @@ public class DogController : MonoBehaviour
     [SerializeField] private float speed = 3f;      // world units per second
     [SerializeField] private SpriteRenderer body;   // the dog's sprite, used for flipping
     [SerializeField] private Animator animator;   // the Animator on Visual
+    [SerializeField] private FloorGrid floorGrid;
 
     public DogState State { get; private set; } = DogState.Idle;
 
@@ -29,26 +31,32 @@ public class DogController : MonoBehaviour
         if (moveRoutine != null) StopCoroutine(moveRoutine);   // player changed their mind
 
         MoveTarget = target;
-        moveRoutine = StartCoroutine(MoveRoutine(target, onArrived));
+
+        List<Vector2> points = floorGrid != null ? floorGrid.FindPath(transform.position, target) : new List<Vector2>();
+        if (points.Count == 0) points.Add(target);
+        moveRoutine = StartCoroutine(MoveRoutine(points, onArrived));
     }
     void Update()
-{
+    {
         // walking animation exactly while the dog is walking
         if (animator != null) animator.SetBool("IsWalking", State == DogState.Walking);
-}
-    private IEnumerator MoveRoutine(Vector2 target, Action onArrived)
+    }
+    private IEnumerator MoveRoutine(List<Vector2> points, Action onArrived)
     {
         State = DogState.Walking;
 
-        while (Vector2.Distance(transform.position, target) > 0.05f)
+        foreach (Vector2 point in points)
         {
-            Vector2 next = Vector2.MoveTowards(transform.position, target, speed * Time.deltaTime);
+            while (Vector2.Distance(transform.position, point) > 0.05f)
+            {
+                Vector2 next = Vector2.MoveTowards(transform.position, point, speed * Time.deltaTime);
 
-            if (body != null && Mathf.Abs(next.x - transform.position.x) > 0.001f)
-                body.flipX = next.x < transform.position.x;    // assumes the art faces right
+                if (body != null && Mathf.Abs(next.x - transform.position.x) > 0.001f)
+                    body.flipX = next.x < transform.position.x;    // assumes the art faces right
 
-            transform.position = next;
-            yield return null;                                 // wait one frame
+                transform.position = next;
+                yield return null;                                 // wait one frame
+            }
         }
 
         State = DogState.Idle;
