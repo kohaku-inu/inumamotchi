@@ -9,7 +9,7 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private GameProgress progress;
     [SerializeField] private List<LevelConfig> levels = new();   // shown in this order
     [SerializeField] private TMP_Dropdown levelDropdown;
-    [SerializeField] private string houseScene = "Tutorial";
+    [SerializeField] private string houseScene = "DayInHouse";
     [SerializeField] private GameObject exitButton;              // hidden in the browser: a web page can't quit
 
     void Start()

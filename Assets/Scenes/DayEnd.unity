@@ -1248,7 +1248,7 @@ MonoBehaviour:
   progress: {fileID: 11400000, guid: 816d4a78e977c584ebdee6157c92efd5, type: 2}
   title: {fileID: 1522370575}
   trustText: {fileID: 68727145}
-  nextDayScene: Tutorial
+  nextDayScene: DayInHouse
   exitButton: {fileID: 47326072}
   warmVersion: {fileID: 113364348}
   quietVersion: {fileID: 1275924135}

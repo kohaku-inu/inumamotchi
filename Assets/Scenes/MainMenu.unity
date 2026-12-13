@@ -2220,7 +2220,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b3623a0e34953154dbbb20b835a818ac, type: 2}
   - {fileID: 11400000, guid: 934ec18a6b9b31a43a4c9ef672e73d23, type: 2}
   levelDropdown: {fileID: 852281379}
-  houseScene: Tutorial
+  houseScene: DayInHouse
   exitButton: {fileID: 2050210801}
 --- !u!4 &1955824582
 Transform:

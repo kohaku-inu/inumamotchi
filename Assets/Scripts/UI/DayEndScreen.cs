@@ -8,7 +8,7 @@ public class DayEndScreen : MonoBehaviour
     [SerializeField] private GameProgress progress;
     [SerializeField] private TMP_Text title;
     [SerializeField] private TMP_Text trustText;          // optional: demo line for the assignment
-    [SerializeField] private string nextDayScene = "Tutorial";
+    [SerializeField] private string nextDayScene = "DayInHouse";
     [SerializeField] private GameObject exitButton;      // hidden in the browser: a web page can't quit
 
     [Header("One of these is shown, depending on how the day ended")]

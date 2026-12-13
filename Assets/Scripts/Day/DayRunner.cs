@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System;
 
 /// Runs a list of tasks, one after another. When the list ends, it records the finished day
 /// and moves on to the next scene. It knows nothing about hotspots, the dog, or input.
@@ -21,6 +22,8 @@ public class DayRunner : MonoBehaviour
 
     private int index = -1;
     private int ignoredCount;
+    public event Action<GameTask> TaskStarted;
+    public event Action<GameTask, TaskResult> TaskEnded;
     void OnEnable()
     {
         if (dogRested != null) dogRested.Raised += SkipCurrent;
@@ -58,12 +61,14 @@ public class DayRunner : MonoBehaviour
 
         Debug.Log($"Starting task {index + 1} of {tasks.Count}: {tasks[index].name}");
         tasks[index].Completed += OnTaskCompleted;
+        TaskStarted?.Invoke(tasks[index]);
         tasks[index].Begin();
     }
 
     private void OnTaskCompleted(GameTask task)
     {
         task.Completed -= OnTaskCompleted;
+        TaskEnded?.Invoke(task, TaskResult.Completed);
         Next();
     }
     [ContextMenu("Skip current task")]
@@ -76,6 +81,7 @@ public class DayRunner : MonoBehaviour
         task.Cancel();
         ignoredCount++;
         Debug.Log($"Skipped {task.name} (ignored so far: {ignoredCount})");
+        TaskEnded?.Invoke(task, TaskResult.Ignored);
         Next();
     }
     private void FinishDay()
