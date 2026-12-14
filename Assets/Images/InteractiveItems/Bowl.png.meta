@@ -1,19 +1,10 @@
 fileFormatVersion: 2
-guid: 31e8bb460c43bb84f92dac4f46b06514
+guid: 0749963c8a7c5f44a8c960330db20c5f
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8872035442204279295
-    second: Dog_Nudge_0
-  - first:
-      213: -537857564553547790
-    second: Dog_Nudge_1
-  - first:
-      213: -2374022668655409370
-    second: Dog_Nudge_2
-  - first:
-      213: 641722738126716756
-    second: Dog_Nudge_3
+      213: 4851750565431800638
+    second: Bowl_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -55,12 +46,12 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
-  alignment: 0
+  alignment: 7
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 280
+  spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -81,10 +72,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 4096
+    maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 2
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -148,89 +139,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Dog_Nudge_0
+      name: Bowl_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 304
-        width: 304
-        height: 304
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        x: 1
+        y: 1
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 10efcb875c230e480800000000000000
-      internalID: -8872035442204279295
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Dog_Nudge_1
-      rect:
-        serializedVersion: 2
-        x: 304
-        y: 304
-        width: 304
-        height: 304
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2ff670d05652988f0800000000000000
-      internalID: -537857564553547790
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Dog_Nudge_2
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 304
-        height: 304
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 627c11206f6cd0fd0800000000000000
-      internalID: -2374022668655409370
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Dog_Nudge_3
-      rect:
-        serializedVersion: 2
-        x: 304
-        y: 0
-        width: 304
-        height: 304
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 45f755a2e6bd7e800800000000000000
-      internalID: 641722738126716756
+      spriteID: e33fc5ffe61e45340800000000000000
+      internalID: 4851750565431800638
       vertices: []
       indices: 
       edges: []
@@ -239,7 +164,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 8c887dea5e83ea74bb1d91b45c006842
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -247,14 +172,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries:
-      - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":304.0,"y":304.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+      entries: []
     nameFileIdTable:
-      Dog_Nudge_0: -8872035442204279295
-      Dog_Nudge_1: -537857564553547790
-      Dog_Nudge_2: -2374022668655409370
-      Dog_Nudge_3: 641722738126716756
+      Bowl_0: 4851750565431800638
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

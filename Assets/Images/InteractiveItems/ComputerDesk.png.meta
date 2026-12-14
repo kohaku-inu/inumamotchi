@@ -1,16 +1,10 @@
 fileFormatVersion: 2
-guid: 064065af84cc50840a04df28752b0f1e
+guid: 50251eb70ff4a4a46be43de89d5e565c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4803825241407412593
-    second: exec-d3cb555e-9d11-42a7-b0f7-4186d9a620f4_0
-  - first:
-      213: -2029513397139959707
-    second: exec-d3cb555e-9d11-42a7-b0f7-4186d9a620f4_1
-  - first:
-      213: 1738714444057523707
-    second: exec-d3cb555e-9d11-42a7-b0f7-4186d9a620f4_2
+      213: 1920761179791355958
+    second: ComputerDesk_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -52,10 +46,10 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
-  alignment: 0
+  alignment: 7
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
@@ -81,7 +75,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -145,13 +139,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: exec-d3cb555e-9d11-42a7-b0f7-4186d9a620f4_0
+      name: ComputerDesk_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 17
-        width: 1267
-        height: 1182
+        x: 1
+        y: 1
+        width: 272
+        height: 216
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -160,52 +154,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 179d425fa9d9aa240800000000000000
-      internalID: 4803825241407412593
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: exec-d3cb555e-9d11-42a7-b0f7-4186d9a620f4_1
-      rect:
-        serializedVersion: 2
-        x: 670
-        y: 1074
-        width: 17
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 56093907158b5d3e0800000000000000
-      internalID: -2029513397139959707
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: exec-d3cb555e-9d11-42a7-b0f7-4186d9a620f4_2
-      rect:
-        serializedVersion: 2
-        x: 782
-        y: 131
-        width: 11
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: bf5b3e32397212810800000000000000
-      internalID: 1738714444057523707
+      spriteID: 630f2dbcd1ae7aa10800000000000000
+      internalID: 1920761179791355958
       vertices: []
       indices: 
       edges: []
@@ -214,7 +164,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -224,9 +174,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      exec-d3cb555e-9d11-42a7-b0f7-4186d9a620f4_0: 4803825241407412593
-      exec-d3cb555e-9d11-42a7-b0f7-4186d9a620f4_1: -2029513397139959707
-      exec-d3cb555e-9d11-42a7-b0f7-4186d9a620f4_2: 1738714444057523707
+      ComputerDesk_0: 1920761179791355958
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

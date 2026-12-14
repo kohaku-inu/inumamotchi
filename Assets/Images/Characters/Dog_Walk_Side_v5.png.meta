@@ -1,31 +1,25 @@
 fileFormatVersion: 2
-guid: 4b115105a48390c47b0cbdd22bb8de51
+guid: 1a2334074aa03fe43a89fe763fda9b2f
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8996151521193934453
-    second: Dog_Walk_Back_0
+      213: 3774605987102683473
+    second: Dog_Walk_Side_v5_0
   - first:
-      213: -64381828330350397
-    second: Dog_Walk_Back_1
+      213: 2549596001286489428
+    second: Dog_Walk_Side_v5_1
   - first:
-      213: -3225857231065825998
-    second: Dog_Walk_Back_2
+      213: -2454607641853929517
+    second: Dog_Walk_Side_v5_2
   - first:
-      213: -2587326104070314899
-    second: Dog_Walk_Back_3
+      213: -9030561767351763399
+    second: Dog_Walk_Side_v5_3
   - first:
-      213: -702061258218839310
-    second: Dog_Walk_Back_4
+      213: -3738089599307871678
+    second: Dog_Walk_Side_v5_4
   - first:
-      213: -6414592753166320162
-    second: Dog_Walk_Back_5
-  - first:
-      213: 8880590887023931396
-    second: Dog_Walk_Back_6
-  - first:
-      213: -4996974886839091255
-    second: Dog_Walk_Back_7
+      213: -6593340315912280203
+    second: Dog_Walk_Side_v5_5
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -160,7 +154,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Dog_Walk_Back_0
+      name: Dog_Walk_Side_v5_0
       rect:
         serializedVersion: 2
         x: 0
@@ -175,14 +169,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b8145a9eadf372380800000000000000
-      internalID: -8996151521193934453
+      spriteID: 15171548528126430800000000000000
+      internalID: 3774605987102683473
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Dog_Walk_Back_1
+      name: Dog_Walk_Side_v5_1
       rect:
         serializedVersion: 2
         x: 304
@@ -197,14 +191,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3c8116871154b1ff0800000000000000
-      internalID: -64381828330350397
+      spriteID: 45500790e0cf16320800000000000000
+      internalID: 2549596001286489428
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Dog_Walk_Back_2
+      name: Dog_Walk_Side_v5_2
       rect:
         serializedVersion: 2
         x: 608
@@ -219,36 +213,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 23d323e80f37b33d0800000000000000
-      internalID: -3225857231065825998
+      spriteID: 3d75654da5b7fedd0800000000000000
+      internalID: -2454607641853929517
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Dog_Walk_Back_3
-      rect:
-        serializedVersion: 2
-        x: 912
-        y: 304
-        width: 304
-        height: 304
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d642bc8dd98f71cd0800000000000000
-      internalID: -2587326104070314899
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Dog_Walk_Back_4
+      name: Dog_Walk_Side_v5_3
       rect:
         serializedVersion: 2
         x: 0
@@ -263,14 +235,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2f26d4d5107c146f0800000000000000
-      internalID: -702061258218839310
+      spriteID: 93e36c62beffca280800000000000000
+      internalID: -9030561767351763399
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Dog_Walk_Back_5
+      name: Dog_Walk_Side_v5_4
       rect:
         serializedVersion: 2
         x: 304
@@ -285,14 +257,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: eddf9b080e9caf6a0800000000000000
-      internalID: -6414592753166320162
+      spriteID: 24a0cae8053af1cc0800000000000000
+      internalID: -3738089599307871678
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Dog_Walk_Back_6
+      name: Dog_Walk_Side_v5_5
       rect:
         serializedVersion: 2
         x: 608
@@ -307,30 +279,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 400f1a04c523e3b70800000000000000
-      internalID: 8880590887023931396
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Dog_Walk_Back_7
-      rect:
-        serializedVersion: 2
-        x: 912
-        y: 0
-        width: 304
-        height: 304
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9cf7866c0dd27aab0800000000000000
-      internalID: -4996974886839091255
+      spriteID: 57769ca6aefbf74a0800000000000000
+      internalID: -6593340315912280203
       vertices: []
       indices: 
       edges: []
@@ -339,7 +289,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 464ef1e9ab3182341966e609d030c595
+    spriteID: 32b774229a6ac924aab38b6cb2d5c0bf
     internalID: 0
     vertices: []
     indices: 
@@ -351,14 +301,12 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":304.0,"y":304.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Dog_Walk_Back_0: -8996151521193934453
-      Dog_Walk_Back_1: -64381828330350397
-      Dog_Walk_Back_2: -3225857231065825998
-      Dog_Walk_Back_3: -2587326104070314899
-      Dog_Walk_Back_4: -702061258218839310
-      Dog_Walk_Back_5: -6414592753166320162
-      Dog_Walk_Back_6: 8880590887023931396
-      Dog_Walk_Back_7: -4996974886839091255
+      Dog_Walk_Side_v5_0: 3774605987102683473
+      Dog_Walk_Side_v5_1: 2549596001286489428
+      Dog_Walk_Side_v5_2: -2454607641853929517
+      Dog_Walk_Side_v5_3: -9030561767351763399
+      Dog_Walk_Side_v5_4: -3738089599307871678
+      Dog_Walk_Side_v5_5: -6593340315912280203
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

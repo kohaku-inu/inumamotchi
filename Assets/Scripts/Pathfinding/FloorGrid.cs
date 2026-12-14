@@ -57,7 +57,8 @@ public class FloorGrid : MonoBehaviour
         if (points.Count > 0)
         {
             points.RemoveAt(0);   // the cell the dog already stands in
-            points.Add(to);       // finish on the exact spot (even on the bed)
+
+            if (grid.IsWalkable(WorldToCell(to))) points.Add(to);
         }
         points = Smooth(points, from);   // remove points the dog can skip by walking straight
         lastPath = points;

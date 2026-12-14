@@ -15,6 +15,7 @@ public class DogController : MonoBehaviour
     [SerializeField] private SpriteRenderer body;   // the dog's sprite, used for flipping
     [SerializeField] private Animator animator;   // the Animator on Visual
     [SerializeField] private FloorGrid floorGrid;
+    [SerializeField] private Transform visual;   // the child with the sprite; only this moves when hopping
 
     public DogState State { get; private set; } = DogState.Idle;
 
@@ -94,14 +95,14 @@ public class DogController : MonoBehaviour
 
     private IEnumerator Hop(float height, float duration)
     {
-        Vector3 start = transform.position;
+        Vector3 start = visual.localPosition;   // local = relative to the Dog, so the Dog itself stays on the floor
         for (float t = 0f; t < duration; t += Time.deltaTime)
         {
             float lift = Mathf.Sin(t / duration * Mathf.PI) * height;
-            transform.position = start + Vector3.up * lift;
+            visual.localPosition = start + Vector3.up * lift;
             yield return null;
         }
-        transform.position = start;
+        visual.localPosition = start;
     }
 
     private IEnumerator Squash(float yScale, float hold)

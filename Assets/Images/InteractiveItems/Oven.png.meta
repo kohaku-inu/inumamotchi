@@ -1,19 +1,10 @@
 fileFormatVersion: 2
-guid: 6f32e9266469e4543ae1aba44625ca98
+guid: a63cc673a569f754ba225e66283f84ea
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8399680354264363265
-    second: Dog_Lie_Bark_Guard_0
-  - first:
-      213: 2246531482541105978
-    second: Dog_Lie_Bark_Guard_1
-  - first:
-      213: -3042449216572057338
-    second: Dog_Lie_Bark_Guard_2
-  - first:
-      213: -1315507582232856813
-    second: Dog_Lie_Bark_Guard_3
+      213: -6413138906981451842
+    second: Oven_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -55,12 +46,12 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
-  alignment: 0
+  alignment: 7
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 280
+  spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -81,10 +72,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 4096
+    maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 2
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -148,89 +139,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Dog_Lie_Bark_Guard_0
+      name: Oven_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 304
-        width: 304
-        height: 304
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        x: 1
+        y: 1
+        width: 80
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ffece31a8375e6b80800000000000000
-      internalID: -8399680354264363265
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Dog_Lie_Bark_Guard_1
-      rect:
-        serializedVersion: 2
-        x: 304
-        y: 304
-        width: 304
-        height: 304
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a3328911b784d2f10800000000000000
-      internalID: 2246531482541105978
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Dog_Lie_Bark_Guard_2
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 304
-        height: 304
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c3d247a671803704e92571179087b940
-      internalID: -687974972
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Dog_Lie_Bark_Guard_3
-      rect:
-        serializedVersion: 2
-        x: 304
-        y: 0
-        width: 304
-        height: 304
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 64a9df880b3d2a143ad10517c2aaa978
-      internalID: -879585171
+      spriteID: eb732227424fff6a0800000000000000
+      internalID: -6413138906981451842
       vertices: []
       indices: 
       edges: []
@@ -239,7 +164,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: a457ed4f1a6ff274c8097720526ac134
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -247,14 +172,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries:
-      - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":304.0,"y":304.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+      entries: []
     nameFileIdTable:
-      Dog_Lie_Bark_Guard_0: -8399680354264363265
-      Dog_Lie_Bark_Guard_1: 2246531482541105978
-      Dog_Lie_Bark_Guard_2: -687974972
-      Dog_Lie_Bark_Guard_3: -879585171
+      Oven_0: -6413138906981451842
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

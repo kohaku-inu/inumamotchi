@@ -1,19 +1,10 @@
 fileFormatVersion: 2
-guid: 9520c2b6a3952c14c99e2e1a264472f0
+guid: 3348e54f1ecfe8e488898b38ff8cb8a9
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -654397215469301184
-    second: Dog_Sleep_Curled_0
-  - first:
-      213: 8718892017811857394
-    second: Dog_Sleep_Curled_1
-  - first:
-      213: -5373660109778632555
-    second: Dog_Sleep_Curled_2
-  - first:
-      213: -4699549046669364545
-    second: Dog_Sleep_Curled_3
+      213: -1096572490121606474
+    second: LaundryBasket_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -55,12 +46,12 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
-  alignment: 0
+  alignment: 7
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 280
+  spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -81,10 +72,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 4096
+    maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 2
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -148,89 +139,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Dog_Sleep_Curled_0
+      name: LaundryBasket_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 304
-        width: 304
-        height: 304
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
+        x: 1
+        y: 1
+        width: 88
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 04292fd133d1be6f0800000000000000
-      internalID: -654397215469301184
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Dog_Sleep_Curled_1
-      rect:
-        serializedVersion: 2
-        x: 304
-        y: 304
-        width: 304
-        height: 304
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2ff1aa4781abff870800000000000000
-      internalID: 8718892017811857394
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Dog_Sleep_Curled_2
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 304
-        height: 304
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 59045fcd99cec65b0800000000000000
-      internalID: -5373660109778632555
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Dog_Sleep_Curled_3
-      rect:
-        serializedVersion: 2
-        x: 304
-        y: 0
-        width: 304
-        height: 304
-      alignment: 7
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: fb23fb49a09d7ceb0800000000000000
-      internalID: -4699549046669364545
+      spriteID: 6ba06df412138c0f0800000000000000
+      internalID: -1096572490121606474
       vertices: []
       indices: 
       edges: []
@@ -239,7 +164,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: a5db337bf195b584c9114c59f01b0d70
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -247,14 +172,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries:
-      - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":304.0,"y":304.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+      entries: []
     nameFileIdTable:
-      Dog_Sleep_Curled_0: -654397215469301184
-      Dog_Sleep_Curled_1: 8718892017811857394
-      Dog_Sleep_Curled_2: -5373660109778632555
-      Dog_Sleep_Curled_3: -4699549046669364545
+      LaundryBasket_0: -1096572490121606474
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
