@@ -39,12 +39,12 @@ public class DayRunner : MonoBehaviour
     }
     void Start()
     {
-        LevelConfig level = progress != null && progress.SelectedLevel != null? progress.SelectedLevel : levelWhenPlayedDirectly;
+        LevelConfig level = progress != null && progress.SelectedLevel != null ? progress.SelectedLevel : levelWhenPlayedDirectly;
         foreach (TaskId id in level.Tasks)
         {
             GameTask task = AllTasksInHouse.Find(t => t.Id == id);
             if (task != null) tasks.Add(task);
-               
+
             else Debug.LogWarning($"{level.DisplayName} needs {id} , but the house has no task for it yet.");
         }
         Next();

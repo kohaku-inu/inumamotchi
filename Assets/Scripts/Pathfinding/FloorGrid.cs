@@ -117,7 +117,7 @@ public class FloorGrid : MonoBehaviour
         return result;
     }
 
-// true if every small step along the line from a to b is on a walkable cell
+    // true if every small step along the line from a to b is on a walkable cell
     private bool IsClear(Vector2 a, Vector2 b)
     {
         float step = cellSize * 0.25f;   // check 4 times per cell, so corners aren't skipped

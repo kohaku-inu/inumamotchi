@@ -1,2 +1,2 @@
 // how task ended
-public enum TaskResult {Completed, Ignored}
+public enum TaskResult { Completed, Ignored }
