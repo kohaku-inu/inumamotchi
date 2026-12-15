@@ -7,6 +7,8 @@ public class ScentWisp : MonoBehaviour
 {
     [SerializeField] private float lifetime = 2f;     // seconds to travel the whole way
     [SerializeField] private float wobble = 0.15f;    // sideways waving, in world units
+    [SerializeField] private float wobbleSpeed = 12f; // how fast it waves
+    [SerializeField] private float maxAlpha = 0.6f;   // the most visible it gets (0 = invisible, 1 = solid)
 
     private SpriteRenderer sr;
     private Vector2 start;
@@ -37,11 +39,11 @@ public class ScentWisp : MonoBehaviour
         }
 
         Vector2 pos = Vector2.Lerp(start, end, t);    // straight line from start to end
-        pos.y += Mathf.Sin(t * 12f) * wobble * (1f - t);   // plus a gentle wave that calms down
+        pos.y += Mathf.Sin(t * wobbleSpeed) * wobble * (1f - t);   // plus a gentle wave that calms down
         transform.position = pos;
 
         Color c = sr.color;
-        c.a = Mathf.Sin(t * Mathf.PI) * 0.6f;         // invisible -> soft -> invisible
+        c.a = Mathf.Sin(t * Mathf.PI) * maxAlpha;         // invisible -> soft -> invisible
         sr.color = c;
     }
 }

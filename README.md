@@ -6,10 +6,12 @@ A 2D isometric point-and-click game where the player is a dog taking care of its
 This build is the core loop for assignment 4: one day (the Tutorial day plus a Play task), physics, and the code architecture.
 
 - [Play on itch.io](https://kohaku-inu.itch.io/inumamotchi)
-- [Formal elements](Docs/formal-elements.md)
-- [Level design](Docs/level-design-four-difficulty-levels.md)
+- [Formal elements](docs/formal-elements.md)
+- [Level design](docs/level-design-four-difficulty-levels.md)
+- [Dramatic elements](docs/dramatic-elements.md)
 - [All scripts](Assets/Scripts)
-- [Watch play test](https://youtu.be/5Y6MoOUjQeQ)
+- [Playtesting](docs/playtesting.md)
+- [Watch playtest](https://youtu.be/5Y6MoOUjQeQ)
 ---
 
 ## How to run

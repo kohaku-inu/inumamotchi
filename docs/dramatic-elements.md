@@ -4,10 +4,10 @@
 
 This document covers the dramatic elements of Inumamotchi (assignment 5). It builds on:
 
-- [Formal elements](formal-elements.md)
-- [Level design: four difficulty levels](level-design-four-difficulty-levels.md)
-- [Market research](market-research.md)
 - [Main README](../README.md)
+- [Level design: four difficulty levels](docs/level-design-four-difficulty-levels.md)
+- [Market research](docs/market-research.md)
+- [Formal elements](docs/formal-elements.md)
 - [Story prototype (Twine)](https://kohaku-inu.itch.io/inumamotchi-story) source under section 7.4
 
 Numbers marked *(placeholder)* still need playtesting.

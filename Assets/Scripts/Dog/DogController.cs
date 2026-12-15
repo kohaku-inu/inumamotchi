@@ -12,10 +12,19 @@ public enum DogAction { Jump, Nudge, Bark, Sit, Lie }
 public class DogController : MonoBehaviour
 {
     [SerializeField] private float speed = 3f;      // world units per second
+    [SerializeField] private float arriveDistance = 0.05f;   // how close counts as "reached this point"
     [SerializeField] private SpriteRenderer body;   // the dog's sprite, used for flipping
     [SerializeField] private Animator animator;   // the Animator on Visual
     [SerializeField] private FloorGrid floorGrid;
     [SerializeField] private Transform visual;   // the child with the sprite; only this moves when hopping
+    
+    [Header("Action timing (seconds)")]
+    [SerializeField] private float jumpDuration = 0.4f;
+    [SerializeField] private float sitDuration = 0.8f;
+    [SerializeField] private float lieDuration = 1.2f;
+    [SerializeField] private float wiggleDuration = 0.6f;
+    [SerializeField] private float wiggleSpeed = 30f;   // how fast the placeholder wiggle swings
+    [SerializeField] private float wiggleAngle = 10f;   // how far it tilts, in degrees
 
     public DogState State { get; private set; } = DogState.Idle;
 
@@ -48,7 +57,7 @@ public class DogController : MonoBehaviour
 
         foreach (Vector2 point in points)
         {
-            while (Vector2.Distance(transform.position, point) > 0.05f)
+            while (Vector2.Distance(transform.position, point) > arriveDistance)
             {
                 Vector2 next = Vector2.MoveTowards(transform.position, point, speed * Time.deltaTime);
 
@@ -81,10 +90,10 @@ public class DogController : MonoBehaviour
 
         switch (action)
         {
-            case DogAction.Jump: yield return Hop(0.6f, 0.4f); break;
-            case DogAction.Sit: yield return Squash(0.7f, 0.8f); break;
-            case DogAction.Lie: yield return Squash(0.5f, 1.2f); break;
-            default: yield return Wiggle(0.6f); break;   // Nudge, Bark
+            case DogAction.Jump: yield return Hop(0.6f, jumpDuration); break;
+            case DogAction.Sit: yield return Squash(0.7f, sitDuration); break;
+            case DogAction.Lie: yield return Squash(0.5f, lieDuration); break;
+            default: yield return Wiggle(wiggleDuration); break;   // Nudge, Bark
         }
 
         State = DogState.Idle;
@@ -118,7 +127,7 @@ public class DogController : MonoBehaviour
         Quaternion start = transform.rotation;
         for (float t = 0f; t < duration; t += Time.deltaTime)
         {
-            transform.rotation = start * Quaternion.Euler(0f, 0f, Mathf.Sin(t * 30f) * 10f);
+            transform.rotation = start * Quaternion.Euler(0f, 0f, Mathf.Sin(t * wiggleSpeed) * wiggleAngle);
             yield return null;
         }
         transform.rotation = start;
