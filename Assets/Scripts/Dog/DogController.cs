@@ -17,7 +17,7 @@ public class DogController : MonoBehaviour
     [SerializeField] private Animator animator;   // the Animator on Visual
     [SerializeField] private FloorGrid floorGrid;
     [SerializeField] private Transform visual;   // the child with the sprite; only this moves when hopping
-    
+
     [Header("Action timing (seconds)")]
     [SerializeField] private float jumpDuration = 0.4f;
     [SerializeField] private float sitDuration = 0.8f;
