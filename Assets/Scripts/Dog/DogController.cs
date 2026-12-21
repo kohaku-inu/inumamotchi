@@ -46,6 +46,13 @@ public class DogController : MonoBehaviour
         if (points.Count == 0) points.Add(target);
         moveRoutine = StartCoroutine(MoveRoutine(points, onArrived));
     }
+    // turn to look at a point without moving (the art faces right)
+    public void FaceTowards(Vector2 point)
+    {
+        if (body == null) return;
+        float dx = point.x - transform.position.x;
+        if (Mathf.Abs(dx) > 0.01f) body.flipX = dx < 0f;   // tiny difference: keep the current direction
+    }
     void Update()
     {
         // walking animation exactly while the dog is walking

@@ -33,6 +33,7 @@ public class HotspotTask : GameTask
     {
         Cleanup();
         input.InputLocked = true;            // the world is locked during a task
+        dog.FaceTowards(arrivedAt.LookPosition);
         dog.PerformAction(action, OnActionDone);
     }
     private void Cleanup()

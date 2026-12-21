@@ -7,14 +7,18 @@ public class ScentEmitter : MonoBehaviour
 {
     [SerializeField] private GameObject wispPrefab;
     [SerializeField] private Transform target;           // where the scent leads
+    [SerializeField] private Transform source;           // optional: where the scent starts (e.g. the dog); empty = this object
     [SerializeField] private float interval = 0.4f;      // seconds between puffs
 
     private Coroutine routine;
+    private Vector3 startPosition;   // fixed when the trail starts, so the trail doesn't chase the dog
 
     public void StartEmitting()
     {
-        if (routine == null)
-            routine = StartCoroutine(EmitLoop());
+        if (routine != null) return;
+
+        startPosition = source != null ? source.position : transform.position;
+        routine = StartCoroutine(EmitLoop());
     }
 
     public void StopEmitting()
@@ -32,7 +36,7 @@ public class ScentEmitter : MonoBehaviour
 
         while (true)
         {
-            GameObject wisp = Instantiate(wispPrefab, transform.position, Quaternion.identity);
+            GameObject wisp = Instantiate(wispPrefab, startPosition, Quaternion.identity);
             wisp.GetComponent<ScentWisp>().Init(target.position);
             yield return new WaitForSeconds(interval);
         }
