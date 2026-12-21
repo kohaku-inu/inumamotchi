@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System;
+using System.Collections;
 
 /// Runs a list of tasks, one after another. When the list ends, it records the finished day
 /// and moves on to the next scene. It knows nothing about hotspots, the dog, or input.
@@ -14,8 +15,14 @@ public class DayRunner : MonoBehaviour
     [Header("When the day ends")]
     [SerializeField] private GameProgress progress;
     [SerializeField] private string nextSceneName = "DayEnd";
+
     [Tooltip("This many ignored tasks or more makes the day Quiet")]
     [SerializeField] private int quietDayThreshold = 2;
+
+    [Tooltip("Seconds between one task ending and the next one starting")]
+    [SerializeField] private float pauseBetweenTasks = 2.5f;
+
+    private bool waitingForNext;   // true during the pause: no task is running
     [SerializeField] private LiveConfigAsset liveConfig;
     [Header("Listens to")]
     [SerializeField] private GameEvent dogRested;   // when the dog rests, the current task's moment passes
@@ -73,12 +80,20 @@ public class DayRunner : MonoBehaviour
     {
         task.Completed -= OnTaskCompleted;
         TaskEnded?.Invoke(task, TaskResult.Completed);
+        StartCoroutine(NextAfterPause());
+    }
+
+    private IEnumerator NextAfterPause()
+    {
+        waitingForNext = true;
+        yield return new WaitForSeconds(pauseBetweenTasks);
+        waitingForNext = false;
         Next();
     }
     [ContextMenu("Skip current task")]
     public void SkipCurrent()
     {
-        if (index < 0 || index >= tasks.Count) return; // no tasks
+        if (waitingForNext || index < 0 || index >= tasks.Count) return;   // no task running
 
         GameTask task = tasks[index];
         task.Completed -= OnTaskCompleted;  // never complete, 
@@ -86,7 +101,7 @@ public class DayRunner : MonoBehaviour
         ignoredCount++;
         Debug.Log($"Skipped {task.name} (ignored so far: {ignoredCount})");
         TaskEnded?.Invoke(task, TaskResult.Ignored);
-        Next();
+        StartCoroutine(NextAfterPause());
     }
     private async void FinishDay()
     {
