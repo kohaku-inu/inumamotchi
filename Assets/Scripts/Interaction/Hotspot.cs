@@ -21,6 +21,11 @@ public class Hotspot : MonoBehaviour
         standPoint != null ? (Vector2)standPoint.position : (Vector2)transform.position;
     public Vector2 LookPosition =>
         lookAt != null ? (Vector2)lookAt.position : (Vector2)transform.position;
+    // hide the highlight when the game starts; it only shows while this hotspot is the active task
+    void Awake()
+    {
+        if (highlight != null) highlight.SetActive(false);
+    }    
     public void SetActive(bool value)
     {
         IsActive = value;
