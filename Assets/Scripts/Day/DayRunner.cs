@@ -24,6 +24,8 @@ public class DayRunner : MonoBehaviour
     private int ignoredCount;
     public event Action<GameTask> TaskStarted;
     public event Action<GameTask, TaskResult> TaskEnded;
+    public event Action<LevelConfig, OwnerMood?> DayStarted;
+
     void OnEnable()
     {
         if (dogRested != null) dogRested.Raised += SkipCurrent;
@@ -47,6 +49,8 @@ public class DayRunner : MonoBehaviour
 
             else Debug.LogWarning($"{level.DisplayName} needs {id} , but the house has no task for it yet.");
         }
+        OwnerMood? mood = progress != null ? progress.MoodOverride : null;
+        DayStarted?.Invoke(level, mood);
         Next();
     }
 
@@ -84,7 +88,7 @@ public class DayRunner : MonoBehaviour
         TaskEnded?.Invoke(task, TaskResult.Ignored);
         Next();
     }
-    private void FinishDay()
+    private async void FinishDay()
     {
         Debug.Log("Day finished");
         int threshold = liveConfig != null ? liveConfig.Current.quietDayThreshold : quietDayThreshold;
@@ -92,7 +96,14 @@ public class DayRunner : MonoBehaviour
         Debug.Log($"Day outcome: {outcome} (ignored {ignoredCount})");
 
         if (progress != null)
+        {
             progress.CompleteDay(outcome);
+
+            // checkpoint: one save per day, at its end; a Dev Test day never overwrites the real save
+            if (progress.IsDevTest) Debug.Log("Dev Test day: not saved");
+            else if (ProgressSaver.CanSave) await ProgressSaver.SaveAsync(progress);
+            else Debug.Log("Guest day: not saved");
+        }
         if (!string.IsNullOrEmpty(nextSceneName))
             SceneManager.LoadScene(nextSceneName);   // the scene must be in the Build Profiles scene list
     }

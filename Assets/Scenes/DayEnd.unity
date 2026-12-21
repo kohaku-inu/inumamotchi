@@ -132,7 +132,7 @@ GameObject:
   - component: {fileID: 47326075}
   - component: {fileID: 47326074}
   m_Layer: 5
-  m_Name: Exit
+  m_Name: MainMenuButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -203,8 +203,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1491361639}
-        m_TargetAssemblyTypeName: DayEndScreen, Assembly-CSharp
-        m_MethodName: OnExitClicked
+        m_TargetAssemblyTypeName: DayEndScreen, Inumamotchi
+        m_MethodName: OnMainMenuClicked
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -521,7 +521,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Exit
+  m_text: Main Menu
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -989,7 +989,7 @@ GameObject:
   - component: {fileID: 1325156830}
   - component: {fileID: 1325156829}
   m_Layer: 5
-  m_Name: Begin next day
+  m_Name: NextDayButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1249,7 +1249,7 @@ MonoBehaviour:
   title: {fileID: 1522370575}
   trustText: {fileID: 68727145}
   nextDayScene: DayInHouse
-  exitButton: {fileID: 47326072}
+  menuScene: MainMenu
   warmVersion: {fileID: 113364348}
   quietVersion: {fileID: 1275924135}
 --- !u!4 &1491361640

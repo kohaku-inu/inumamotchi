@@ -9,7 +9,7 @@ public class DayEndScreen : MonoBehaviour
     [SerializeField] private TMP_Text title;
     [SerializeField] private TMP_Text trustText;          // optional: demo line for the assignment
     [SerializeField] private string nextDayScene = "DayInHouse";
-    [SerializeField] private GameObject exitButton;      // hidden in the browser: a web page can't quit
+    [SerializeField] private string menuScene = "MainMenu";
 
     [Header("One of these is shown, depending on how the day ended")]
     [SerializeField] private GameObject warmVersion;     // owner brighter, warm light
@@ -17,8 +17,7 @@ public class DayEndScreen : MonoBehaviour
 
     void Start()
     {
-        if (Application.platform == RuntimePlatform.WebGLPlayer && exitButton != null)
-            exitButton.SetActive(false);
+
         title.text = $"Day {progress.DaysCompleted} complete";
 
         bool quiet = progress.LastDayOutcome == DayOutcome.Quiet;
@@ -36,11 +35,9 @@ public class DayEndScreen : MonoBehaviour
     }
 
     // Wired to the "Exit" button
-    public void OnExitClicked()
+    // wired to the Main Menu button: back to the menu (the player stays signed in)
+    public void OnMainMenuClicked()
     {
-        Application.Quit();                                   // does nothing inside the Editor
-#if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;      // so the button also stops Play mode
-#endif
+        SceneManager.LoadScene(menuScene);
     }
 }

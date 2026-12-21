@@ -13,16 +13,21 @@ public class EventLogOverlay : MonoBehaviour
 
     void OnEnable()
     {
+        dayRunner.DayStarted += OnDayStarted;
         dayRunner.TaskStarted += OnTaskStarted;
         dayRunner.TaskEnded += OnTaskEnded;
     }
 
     void OnDisable()
     {
+        dayRunner.DayStarted -= OnDayStarted;
         dayRunner.TaskStarted -= OnTaskStarted;
         dayRunner.TaskEnded -= OnTaskEnded;
     }
-
+    
+    // mood?.ToString() is null when there's no mood, and ?? then uses "Auto"
+    private void OnDayStarted(LevelConfig level, OwnerMood? mood) =>
+        Add($"DAY {level.DisplayName}, mood {mood?.ToString() ?? "Auto"}");
     private void OnTaskStarted(GameTask task) => Add($"START {task.Id}");
     private void OnTaskEnded(GameTask task, TaskResult result) => Add($"END {task.Id}: {result}");
 
