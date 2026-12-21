@@ -32,6 +32,7 @@ public class DayRunner : MonoBehaviour
     public event Action<GameTask> TaskStarted;
     public event Action<GameTask, TaskResult> TaskEnded;
     public event Action<LevelConfig, OwnerMood?> DayStarted;
+    public event Action<GameTask> TaskActionStarted;
 
     void OnEnable()
     {
@@ -44,7 +45,10 @@ public class DayRunner : MonoBehaviour
 
         // safety net: if the scene unloads in the middle of a task, stop listening to it
         if (index >= 0 && index < tasks.Count)
+        {
             tasks[index].Completed -= OnTaskCompleted;
+            tasks[index].ActionStarted -= OnTaskActionStarted;
+        }
     }
     void Start()
     {
@@ -72,6 +76,7 @@ public class DayRunner : MonoBehaviour
 
         Debug.Log($"Starting task {index + 1} of {tasks.Count}: {tasks[index].name}");
         tasks[index].Completed += OnTaskCompleted;
+        tasks[index].ActionStarted += OnTaskActionStarted;
         TaskStarted?.Invoke(tasks[index]);
         tasks[index].Begin();
     }
@@ -79,9 +84,11 @@ public class DayRunner : MonoBehaviour
     private void OnTaskCompleted(GameTask task)
     {
         task.Completed -= OnTaskCompleted;
+        task.ActionStarted -= OnTaskActionStarted;
         TaskEnded?.Invoke(task, TaskResult.Completed);
         StartCoroutine(NextAfterPause());
     }
+    private void OnTaskActionStarted(GameTask task) => TaskActionStarted?.Invoke(task);
 
     private IEnumerator NextAfterPause()
     {
@@ -96,7 +103,8 @@ public class DayRunner : MonoBehaviour
         if (waitingForNext || index < 0 || index >= tasks.Count) return;   // no task running
 
         GameTask task = tasks[index];
-        task.Completed -= OnTaskCompleted;  // never complete, 
+        task.Completed -= OnTaskCompleted;  // never complete,
+        task.ActionStarted -= OnTaskActionStarted;
         task.Cancel();
         ignoredCount++;
         Debug.Log($"Skipped {task.name} (ignored so far: {ignoredCount})");

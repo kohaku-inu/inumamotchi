@@ -7,6 +7,7 @@ public class EventLogOverlay : MonoBehaviour
 {
     [SerializeField] private TMP_Text label;
     [SerializeField] private DayRunner dayRunner;
+    [SerializeField] private OwnerController owner;   // optional: logs the owner's state changes
     [SerializeField] private int maxLines = 8;
 
     private readonly Queue<string> lines = new();
@@ -16,6 +17,7 @@ public class EventLogOverlay : MonoBehaviour
         dayRunner.DayStarted += OnDayStarted;
         dayRunner.TaskStarted += OnTaskStarted;
         dayRunner.TaskEnded += OnTaskEnded;
+        if (owner != null) owner.StateChanged += OnOwnerChanged;
     }
 
     void OnDisable()
@@ -23,6 +25,7 @@ public class EventLogOverlay : MonoBehaviour
         dayRunner.DayStarted -= OnDayStarted;
         dayRunner.TaskStarted -= OnTaskStarted;
         dayRunner.TaskEnded -= OnTaskEnded;
+        if (owner != null) owner.StateChanged -= OnOwnerChanged;
     }
 
     // mood?.ToString() is null when there's no mood, and ?? then uses "Auto"
@@ -30,7 +33,8 @@ public class EventLogOverlay : MonoBehaviour
         Add($"DAY {level.DisplayName}, mood {mood?.ToString() ?? "Auto"}");
     private void OnTaskStarted(GameTask task) => Add($"START {task.Id}");
     private void OnTaskEnded(GameTask task, TaskResult result) => Add($"END {task.Id}: {result}");
-
+    private void OnOwnerChanged(OwnerState from, OwnerState to, RequestSource source) =>
+        Add($"OWNER {from} -> {to} ({source})");
     private void Add(string line)
     {
         // keep only the newest lines

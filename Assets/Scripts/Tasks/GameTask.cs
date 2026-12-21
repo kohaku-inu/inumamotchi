@@ -7,6 +7,7 @@ public abstract class GameTask : MonoBehaviour
 {
     [SerializeField] private TaskId id;
     public event Action<GameTask> Completed;
+    public event Action<GameTask> ActionStarted;   // the dog has started this task's action
     public TaskId Id => id;
 
     /// Each concrete task overrides this with its own flow.
@@ -17,4 +18,6 @@ public abstract class GameTask : MonoBehaviour
     {
         Completed?.Invoke(this);
     }
+    // subclasses call this when the dog starts the task's action
+    protected void StartAction() => ActionStarted?.Invoke(this);
 }
