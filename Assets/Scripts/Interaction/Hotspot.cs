@@ -25,7 +25,7 @@ public class Hotspot : MonoBehaviour
     void Awake()
     {
         if (highlight != null) highlight.SetActive(false);
-    }    
+    }
     public void SetActive(bool value)
     {
         IsActive = value;

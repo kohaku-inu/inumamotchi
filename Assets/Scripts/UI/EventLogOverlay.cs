@@ -24,7 +24,7 @@ public class EventLogOverlay : MonoBehaviour
         dayRunner.TaskStarted -= OnTaskStarted;
         dayRunner.TaskEnded -= OnTaskEnded;
     }
-    
+
     // mood?.ToString() is null when there's no mood, and ?? then uses "Auto"
     private void OnDayStarted(LevelConfig level, OwnerMood? mood) =>
         Add($"DAY {level.DisplayName}, mood {mood?.ToString() ?? "Auto"}");
