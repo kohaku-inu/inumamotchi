@@ -72,7 +72,7 @@ public class OwnerController : MonoBehaviour
                 if (request == OwnerRequest.SitUp) ChangeState(OwnerState.SittingUp, source);
                 break;
 
-            // the other states ignore requests they don't handle yet
+                // the other states ignore requests they don't handle yet
         }
     }
 
