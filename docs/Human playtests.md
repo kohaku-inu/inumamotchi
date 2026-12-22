@@ -69,7 +69,10 @@ Each player’s saved progress in Unity Cloud Save compares the developer with t
 | --- | --- | --- | --- | --- |
 | Developer | Yes | 4 | 16 | 0 |
 | Tester A | Yes | 11 | 44 | 0 |
-| Tester B | Yes | 4 | 16 | 0 |
+| Tester B | Yes | 4 | 16 | 0 |    
+
+  <img width="1337" height="651" alt="Screenshot 2026-12-22 133927" src="https://github.com/user-attachments/assets/034ca1ad-1dcf-4361-bc24-53e2d3ea3108" />
+
 
 Open question: how much harder is the game for the testers, who know only the idea, than for the developer, who knows every task? The answer comes from the numbers above, read from the Unity Cloud dashboard (Cloud Save, player data, key `progress`).
 
