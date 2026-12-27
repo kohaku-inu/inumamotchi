@@ -9,9 +9,15 @@ public class OwnerController : MonoBehaviour
     [SerializeField] private DayRunner dayRunner;
     [SerializeField] private SpriteRenderer body;          // the owner's sprite, tinted per state for now
 
+    [Header("Spots (empty objects under OwnerSpots)")]
+    [SerializeField] private Transform bedSpot;            // where the day starts
+    [SerializeField] private Transform tableSpot;          // where the owner eats
+
     [Header("Timing in seconds (placeholders)")]
     [SerializeField] private float stirTime = 1f;          // waking alone: how long the owner stirs before sitting up
     [SerializeField] private float wakeAloneDelay = 3f;    // Wake ignored: the owner wakes up alone after this
+    [SerializeField] private float fadeTime = 0.2f;        // fade out and fade in when the owner jumps to a spot
+    [SerializeField] private float eatTime = 3f;           // how long the owner eats
 
     public OwnerState State { get; private set; } = OwnerState.Asleep;
 
@@ -30,12 +36,17 @@ public class OwnerController : MonoBehaviour
         dayRunner.TaskEnded -= OnTaskEnded;
     }
 
-    void Start() => ApplyLook();
+    void Start()
+    {
+        if (bedSpot != null) transform.position = bedSpot.position;   // the day starts with the owner in bed
+        ApplyLook();
+    }
 
-    // the dog starts its action: for Wake, the jump wakes the owner
+    // the dog starts its action: Wake wakes the owner, Breakfast sends the owner to eat
     private void OnTaskActionStarted(GameTask task)
     {
         if (task.Id == TaskId.Wake) Request(OwnerRequest.WakeUp, RequestSource.Dog);
+        else if (task.Id == TaskId.Breakfast) Request(OwnerRequest.GoEat, RequestSource.Dog);
     }
 
     // the task is over: completed, the owner sits up; ignored, the owner wakes up alone later
@@ -72,8 +83,58 @@ public class OwnerController : MonoBehaviour
                 if (request == OwnerRequest.SitUp) ChangeState(OwnerState.SittingUp, source);
                 break;
 
+            case OwnerState.SittingUp:
+                if (request == OwnerRequest.GoEat) StartCoroutine(GoEat(source));
+                break;
+
                 // the other states ignore requests they don't handle yet
         }
+    }
+
+    // an accepted GoEat request: get to the table, eat, then be idle.
+    // these steps belong to the request, so nothing outside can skip them
+    private IEnumerator GoEat(RequestSource source)
+    {
+        ChangeState(OwnerState.Moving, source);
+        yield return MoveTo(tableSpot);
+        ChangeState(OwnerState.Eating, source);
+        yield return new WaitForSeconds(eatTime);
+        ChangeState(OwnerState.Idle, RequestSource.Self);   // finishes eating on their own time
+    }
+
+    // the one place that decides HOW the owner gets to a spot.
+    // for now: fade out, jump, fade in. later: walk along an A* path, and nothing that calls it changes
+    private IEnumerator MoveTo(Transform spot)
+    {
+        if (spot == null)
+        {
+            Debug.LogWarning("Owner: a spot is not assigned in the Inspector");
+            yield break;
+        }
+
+        yield return Fade(1f, 0f);
+        transform.position = spot.position;
+        yield return Fade(0f, 1f);
+    }
+
+    // changes only the sprite's alpha, so the colour tint per state stays
+    private IEnumerator Fade(float from, float to)
+    {
+        if (body == null) yield break;
+
+        for (float t = 0f; t < fadeTime; t += Time.deltaTime)
+        {
+            SetAlpha(Mathf.Lerp(from, to, t / fadeTime));
+            yield return null;                                   // wait one frame
+        }
+        SetAlpha(to);
+    }
+
+    private void SetAlpha(float alpha)
+    {
+        Color color = body.color;
+        color.a = alpha;
+        body.color = color;
     }
 
     private void ChangeState(OwnerState next, RequestSource source)
