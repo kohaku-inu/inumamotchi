@@ -29,6 +29,8 @@ public class DayRunner : MonoBehaviour
 
     private int index = -1;
     private int ignoredCount;
+    public int TaskNumber => index + 1;      // the current task, counted from 1
+    public int TaskCount => tasks.Count;
     public event Action<GameTask> TaskStarted;
     public event Action<GameTask, TaskResult> TaskEnded;
     public event Action<LevelConfig, OwnerMood?> DayStarted;

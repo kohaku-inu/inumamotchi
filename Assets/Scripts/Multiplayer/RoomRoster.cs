@@ -8,6 +8,7 @@ public class RoomRoster : ScriptableObject
 {
     [NonSerialized] private readonly List<RoomPlayer> players = new();
     public IReadOnlyList<RoomPlayer> Players => players;
+    public RoomPlayer Me => players.Find(player => player.HasStateAuthority);   // this computer's player; null = not in a room
     public event Action Changed;
 
     public void Add(RoomPlayer player)

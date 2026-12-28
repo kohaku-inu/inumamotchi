@@ -6593,6 +6593,53 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &1365017127
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1365017129}
+  - component: {fileID: 1365017128}
+  m_Layer: 0
+  m_Name: RoomDayReporter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1365017128
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1365017127}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a66982bface9888479e0e06b9257ae40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Inumamotchi::RoomDayReporter
+  roster: {fileID: 11400000, guid: c1906b73eed2fc24f85cda913411cf8c, type: 2}
+  progress: {fileID: 11400000, guid: 816d4a78e977c584ebdee6157c92efd5, type: 2}
+  dayRunner: {fileID: 1143027649}
+--- !u!4 &1365017129
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1365017127}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 523.98035, y: 228.83374, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1372994368
 GameObject:
   m_ObjectHideFlags: 0
@@ -10390,3 +10437,4 @@ SceneRoots:
   - {fileID: 1143027650}
   - {fileID: 578869128}
   - {fileID: 1964650836}
+  - {fileID: 1365017129}
