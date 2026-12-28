@@ -12,6 +12,14 @@ This build is the core loop for assignment 4: one day (the Tutorial day plus a P
 - [All scripts](Assets/Scripts)
 - [Playtesting](docs/playtesting.md)
 - [Watch playtest](https://youtu.be/5Y6MoOUjQeQ)
+
+#### Multiplayer version (Assignment 9)
+
+This branch adds a live online leaderboard with Photon Fusion. Players join the same room, and each one plays the day in their own house.
+
+- [**Play in the browser**](https://kohaku-inu.itch.io/inumamotchi-multiplayer)
+- [How it works](Docs/multiplayer.md)
+
 ---
 
 ## How to run
