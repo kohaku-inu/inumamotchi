@@ -1572,7 +1572,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Inumamotchi::RoomConnection
   playerPrefab: {fileID: 5510633814666487786, guid: b502c72bfc9e0fb499f851d6b74e50e9, type: 3}
-  roomName: inu-test
+  roomName: inu-lobby
   statusText: {fileID: 1310902613}
   joinButton: {fileID: 1982549666}
   leaveButton: {fileID: 207518009}
