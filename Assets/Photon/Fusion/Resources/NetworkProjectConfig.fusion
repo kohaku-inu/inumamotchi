@@ -95,7 +95,8 @@
     },
     "AssembliesToWeave": [
         "Assembly-CSharp",
-        "Assembly-CSharp-firstpass"
+        "Assembly-CSharp-firstpass",
+        "Inumamotchi"
     ],
     "UseSerializableDictionary": true,
     "NullChecksForNetworkedProperties": true,
