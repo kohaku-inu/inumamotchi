@@ -30,7 +30,7 @@ public class RoomConnection : MonoBehaviour
         statusText.text = "Connecting...";
         // a runner works only once, so every try creates a new one
         runner = new GameObject("NetworkRunner").AddComponent<NetworkRunner>();
-
+        DontDestroyOnLoad(runner.gameObject);   // keep connecting even if the menu closes
         // joins the room, or creates it if nobody is there yet
         StartGameResult result = await runner.StartGame(new StartGameArgs
         {
@@ -43,7 +43,7 @@ public class RoomConnection : MonoBehaviour
             if (runner != null) Destroy(runner.gameObject);
             runner = null;
             ShowRoomState(inRoom: false);
-            statusText.text = $"Couldn't connect: {result.ShutdownReason}";
+            if (this != null) statusText.text = $"Couldn't connect: {result.ShutdownReason}";
             return;
         }
 
@@ -69,6 +69,7 @@ public class RoomConnection : MonoBehaviour
     // only one of the two buttons shows at a time
     private void ShowRoomState(bool inRoom)
     {
+        if (this == null) return;   // the menu closed while waiting, so there's nothing to show
         joinButton.SetActive(!inRoom);
         leaveButton.SetActive(inRoom);
         statusText.text = inRoom ? $"In room: {roomName}" : "";

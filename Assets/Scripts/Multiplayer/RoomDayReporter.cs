@@ -28,12 +28,12 @@ public class RoomDayReporter : MonoBehaviour
 
     private void OnDayStarted(LevelConfig level, OwnerMood? mood)
     {
-        RoomPlayer me = roster.Me;
-        if (me == null) return;
+        RoomPlayer me = roster.Me;   // null if not in a room, or still connecting
+        int scoreSoFar = me != null ? me.TrustInRoom : 0;
 
         // continue from the score this player already has in the room
-        trustAtStart = progress.Trust - me.TrustInRoom;
-        me.DayFinished = false;
+        trustAtStart = progress.Trust - scoreSoFar;
+        if (me != null) me.DayFinished = false;
     }
 
     private void OnTaskStarted(GameTask task)
