@@ -11,7 +11,11 @@ public class RoomPlayer : NetworkBehaviour
     public NetworkString<_32> PlayerName { get; set; }
 
     // Fusion's version of Start: networked values can be used only from here on
-    public override void Spawned() => roster.Add(this);
+    public override void Spawned()
+    {
+        Runner.MakeDontDestroyOnLoad(gameObject);   // stay alive when the house scene loads
+        roster.Add(this);
+    }
 
     // Fusion's version of OnDestroy: the player left the room
     public override void Despawned(NetworkRunner runner, bool hasState) => roster.Remove(this);

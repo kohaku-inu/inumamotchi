@@ -11,7 +11,12 @@ public class RoomConnection : MonoBehaviour
     [SerializeField] private TMP_Text statusText;
 
     private NetworkRunner runner;   // Fusion's connection to the room
-
+    void Start()
+    {
+        // back in the menu after a day: the room is still open, so don't join it twice
+        runner = FindFirstObjectByType<NetworkRunner>();
+        if (runner != null) statusText.text = $"In room: {roomName}";
+    }
     // wired to the Join Room button
     public async void OnJoinRoomClicked()
     {
