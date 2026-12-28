@@ -3,7 +3,7 @@ using System.Text;
 using TMPro;
 using UnityEngine;
 
-// the live board: everyone in the room, sorted by Trust today
+// the live board: everyone in the room, sorted by Trust in the room
 public class RoomListLabel : MonoBehaviour
 {
     [SerializeField] private RoomRoster roster;
@@ -32,7 +32,7 @@ public class RoomListLabel : MonoBehaviour
     // like strcmp in C: negative = a comes first
     private static int Compare(RoomPlayer a, RoomPlayer b)
     {
-        int byTrust = b.TrustToday.CompareTo(a.TrustToday);                  // more Trust first
+        int byTrust = b.TrustInRoom.CompareTo(a.TrustInRoom);                  // more Trust first
         return byTrust != 0 ? byTrust : a.TrustTime.CompareTo(b.TrustTime);  // same Trust: who got there first
     }
 
@@ -44,6 +44,6 @@ public class RoomListLabel : MonoBehaviour
         string task = player.DayFinished
             ? "day finished"
             : $"{player.CurrentTask} {player.TaskNumber}/{player.TaskCount}";
-        return $"{name}   {player.TrustToday}   {task}";
+        return $"{name}   {player.TrustInRoom}   {task}";
     }
 }

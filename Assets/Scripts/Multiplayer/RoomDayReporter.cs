@@ -28,12 +28,11 @@ public class RoomDayReporter : MonoBehaviour
 
     private void OnDayStarted(LevelConfig level, OwnerMood? mood)
     {
-        trustAtStart = progress.Trust;
-
         RoomPlayer me = roster.Me;
         if (me == null) return;
-        me.TrustToday = 0;
-        me.TrustTime = 0f;
+
+        // continue from the score this player already has in the room
+        trustAtStart = progress.Trust - me.TrustInRoom;
         me.DayFinished = false;
     }
 
@@ -57,7 +56,7 @@ public class RoomDayReporter : MonoBehaviour
     {
         RoomPlayer me = roster.Me;
         if (me == null) return;
-        me.TrustToday = trust - trustAtStart;
+        me.TrustInRoom = trust - trustAtStart;
         me.TrustTime = me.Runner.SimulationTime;
     }
 }

@@ -11,9 +11,9 @@ public class RoomPlayer : NetworkBehaviour
     public NetworkString<_32> PlayerName { get; set; }
 
     [Networked, OnChangedRender(nameof(OnValueChanged))]
-    public int TrustToday { get; set; }
+    public int TrustInRoom { get; set; }
 
-    // the room's shared clock when TrustToday last went up: with equal Trust, the earlier player is first
+    // the room's shared clock when TrustInRoom last went up: with equal Trust, the earlier player is first
     [Networked, OnChangedRender(nameof(OnValueChanged))]
     public float TrustTime { get; set; }
 
